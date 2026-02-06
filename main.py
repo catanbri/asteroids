@@ -18,12 +18,13 @@ def main():
     player = Player(x, y)
 
     while True:
-        log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
             
         screen.fill("black")
+        player.update(dt)
+        log_state()
         player.draw(screen)
 
         pygame.display.flip()
